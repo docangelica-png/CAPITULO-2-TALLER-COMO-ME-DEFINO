@@ -1,459 +1,152 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ejercicio Interactivo: ¿Cómo me defino?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Taller Capítulo 2</title>
 <style>
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family:'Segoe UI',system-ui,sans-serif;
-    color:#2D1E17;
-    min-height:100vh;
-    overflow-x:hidden;
-    background:
-      radial-gradient(circle at 20% 15%, rgba(255,214,102,0.42) 0%, transparent 45%),
-      radial-gradient(circle at 80% 25%, rgba(255,182,193,0.28) 0%, transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(186,230,253,0.32) 0%, transparent 50%),
-      linear-gradient(165deg,#FFF8EB 0%,#FBF5E8 50%,#F2E7D3 100%);
-    padding:26px 12px 54px;
-    position:relative;
-  }
-  .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .star{
-    position:absolute;color:#D8AB4E;
-    text-shadow:0 0 8px #FFD166;
-    animation:twinkle 3s infinite ease-in-out;
-  }
-  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.35) rotate(20deg)}}
-
-  .hoja{
-    position:relative;z-index:5;
-    max-width:780px;margin:0 auto;
-    background:rgba(255,253,249,0.96);
-    border:2.5px solid #D8AB4E;
-    border-radius:28px;
-    padding:34px 28px;
-    box-shadow:0 18px 50px rgba(106,72,72,.14),0 0 30px rgba(216,171,78,.28);
-  }
-  .badge{
-    display:block;width:fit-content;margin:0 auto 8px;
-    background:linear-gradient(135deg,#FFF8E1,#FFE082);
-    border:1.5px solid #D8AB4E;color:#78350F;
-    font-size:11.5px;font-weight:800;padding:5px 16px;border-radius:16px;letter-spacing:1.5px;
-    box-shadow:0 0 14px rgba(255,209,102,.5);
-  }
-  h1{text-align:center;font-family:Georgia,serif;font-size:2.2rem;margin:6px 0 4px;color:#0A1F44}
-  .orn{text-align:center;color:#D8AB4E;font-size:18px;letter-spacing:4px;margin-bottom:8px}
-  .sub{text-align:center;font-size:14.5px;color:#5C4646;max-width:560px;margin:0 auto 22px;line-height:1.5}
-
-  .def-card{
-    background:linear-gradient(180deg,#FFFFFF 0%,#FFFDF8 100%);
-    border:1.5px solid #E6C985;border-radius:20px;
-    padding:18px 20px;margin-bottom:16px;
-    transition:all .25s ease;
-    box-shadow:0 6px 18px rgba(106,72,72,.05);
-  }
-  .def-card:hover,.def-card:focus-within{
-    border-color:#D8AB4E;
-    box-shadow:0 8px 24px rgba(216,171,78,.28);
-  }
-  .def-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-  .def-left{display:flex;align-items:center;gap:10px}
-  .chk{
-    width:28px;height:28px;border-radius:50%;
-    background:linear-gradient(135deg,#D8AB4E,#B38732);
-    color:#fff;display:flex;align-items:center;justify-content:center;
-    font-size:14px;font-weight:800;flex-shrink:0;
-  }
-  .def-tit{font-weight:800;font-size:16px;color:#0A1F44}
-  .btn-listen{
-    padding:6px 14px;border-radius:18px;border:1.5px solid #D8AB4E;
-    background:#FFF8E1;color:#78350F;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;
-  }
-  .btn-listen:hover,.btn-listen.speaking{
-    background:linear-gradient(135deg,#0A1F44,#D8AB4E);color:#fff;border-color:#FFFDF9;
-  }
-  textarea,input[type="text"]{
-    width:100%;border:1.5px solid #E6C985;border-radius:12px;
-    padding:10px 13px;font-family:inherit;font-size:14px;
-    color:#2D1E17;background:#fff;outline:none;transition:.2s;
-  }
-  textarea:focus,input[type="text"]:focus{border-color:#0A1F44;box-shadow:0 0 12px rgba(216,171,78,.35)}
-  textarea{min-height:82px;line-height:1.55;resize:vertical}
-
-  .affirm-box{
-    text-align:center;margin:22px 0 18px;padding:22px 18px;
-    background:linear-gradient(135deg,#FFF8E1,#FDE68A44);
-    border:2px solid #D8AB4E;border-radius:22px;
-    box-shadow:0 0 24px rgba(255,209,102,.35);
-  }
-  .affirm-kicker{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#854D0E;text-transform:uppercase;margin-bottom:8px}
-  .affirm-quote{font-family:Georgia,serif;font-style:italic;font-size:1.35rem;font-weight:700;color:#0A1F44;margin:0 0 14px}
-  .affirm-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .btn-repeat{
-    padding:8px 18px;border-radius:20px;border:1.5px solid #D8AB4E;
-    background:#fff;color:#78350F;font-size:12.5px;font-weight:700;cursor:pointer;transition:.25s;
-  }
-  .btn-repeat.done{
-    background:linear-gradient(135deg,#FFD166,#F59E0B);color:#0A1F44;
-    border-color:#FFFDF9;box-shadow:0 0 18px rgba(255,209,102,.85);
-  }
-
-  .send-box{
-    margin-top:20px;padding:22px;
-    background:linear-gradient(135deg,#FFF8E7,#FFFDF9);
-    border:2px solid #D8AB4E;border-radius:22px;text-align:center;
-    box-shadow:0 8px 24px rgba(216,171,78,.22);
-  }
-  .send-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
-  .btn-enviar{
-    background:#0A1F44;color:#fff;border:2px solid #E5A91A;
-    border-radius:24px;padding:13px 26px;font-size:13.5px;
-    font-weight:800;letter-spacing:.5px;cursor:pointer;transition:.2s;
-  }
-  .btn-enviar:hover{transform:scale(1.03);background:#153673}
-  .btn-pdf{
-    background:#fff;color:#0A1F44;border:1.5px solid #D8AB4E;
-    border-radius:24px;padding:12px 20px;font-size:13px;font-weight:700;cursor:pointer;
-  }
-  .spark{
-    position:fixed;color:#F59E0B;font-size:16px;pointer-events:none;z-index:999;
-    text-shadow:0 0 8px #FFD166;animation:popStar .75s ease-out forwards;
-  }
-  @keyframes popStar{0%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
-  @media print{
-    body{background:#fff;padding:0}
-    .sky,.btn-listen,.affirm-btns,.send-box{display:none!important}
-    .hoja{box-shadow:none;border:2px solid #D8AB4E}
-  }
-</style>
-<style id="color-vivo-extra">
-body {
-  background: linear-gradient(125deg, #FFFDF8 0%, #FFE6A8 28%, #FFD0C7 62%, #BCEBFF 100%) !important;
-  background-size: 160% 160% !important;
-  animation: luzCelestial 14s ease-in-out infinite alternate !important;
-  color: #3B281E !important;
-}
-@keyframes luzCelestial {
-  0% { background-position: 0% 40%; }
-  100% { background-position: 100% 60%; }
-}
-header, nav, .topbar, .barra-superior {
-  background: linear-gradient(90deg, #D99B26 0%, #F26A5A 52%, #38BDF8 100%) !important;
-  color: #FFFDF8 !important;
-  border-bottom: 2px solid #FFFDF8 !important;
-}
-section, article, .card, .tarjeta, .pregunta, fieldset {
-  background: #FFFDF8 !important;
-  border: 2px solid #F2C46D !important;
-  box-shadow: 0 10px 24px rgba(217,155,38,.18), 0 4px 12px rgba(242,106,90,.12) !important;
-}
-button, .btn {
-  background: linear-gradient(135deg, #F26A5A 0%, #D99B26 100%) !important;
-  color: #FFFDF8 !important;
-  border: 1px solid #FFFDF8 !important;
-}
-</style>
-
-
-<style id="ao-fondos-svg">
-body.fondo-cerezo, body.fondo-otono, body.fondo-acuarela, body.fondo-amanecer {
-  background-attachment: fixed !important;
-  background-size: cover !important;
-  background-position: center !important;
-}
-body.fondo-cerezo {
-  background-color: #FFFDF8 !important;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23D6F1FF'/><stop offset='.55' stop-color='%23FFFDF8'/><stop offset='1' stop-color='%23F2D3D3'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23g)'/><path d='M-20 120 Q240 160 470 70 M1220 680 Q930 620 740 720' stroke='%23915F57' stroke-width='7' fill='none' opacity='.45'/><g fill='%23F26A5A' opacity='.42'><circle cx='180' cy='135' r='34'/><circle cx='220' cy='115' r='26'/><circle cx='355' cy='105' r='30'/><circle cx='980' cy='655' r='38'/><circle cx='920' cy='685' r='26'/></g><g fill='%23EEB0B2' opacity='.55'><circle cx='210' cy='155' r='22'/><circle cx='390' cy='90' r='20'/><circle cx='1030' cy='635' r='28'/></g></svg>") !important;
-}
-body.fondo-otono {
-  background-color: #FFFDF8 !important;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><defs><linearGradient id='o' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFFDF8'/><stop offset='.5' stop-color='%23FFE8BD'/><stop offset='1' stop-color='%23FAD4B4'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23o)'/><g opacity='.48'><ellipse cx='160' cy='160' rx='72' ry='30' transform='rotate(28 160 160)' fill='%23D99B26'/><ellipse cx='250' cy='230' rx='60' ry='24' transform='rotate(-22 250 230)' fill='%23F26A5A'/><ellipse cx='1020' cy='610' rx='80' ry='32' transform='rotate(-25 1020 610)' fill='%23D99B26'/><ellipse cx='930' cy='680' rx='58' ry='22' transform='rotate(20 930 680)' fill='%23E77E80'/></g></svg>") !important;
-}
-body.fondo-acuarela {
-  background-color: #FFFDF8 !important;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><rect width='1200' height='800' fill='%23FFFDF8'/><circle cx='180' cy='140' r='280' fill='%23F26A5A' opacity='.24'/><circle cx='1040' cy='150' r='290' fill='%2338BDF8' opacity='.24'/><circle cx='980' cy='700' r='260' fill='%23D99B26' opacity='.22'/><circle cx='220' cy='690' r='250' fill='%23EEB0B2' opacity='.26'/></svg>") !important;
-}
-body.fondo-amanecer {
-  background-color: #FFFDF8 !important;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23BDE9FF'/><stop offset='.48' stop-color='%23FFFDF8'/><stop offset='.78' stop-color='%23FFE0A3'/><stop offset='1' stop-color='%23F6C2BC'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23a)'/><circle cx='860' cy='300' r='130' fill='%23FFF6D6' opacity='.85'/><path d='M0 590 Q320 510 640 580 T1200 560 L1200 800 L0 800 Z' fill='%23FFFDF8' opacity='.75'/></svg>") !important;
-}
-
-
+*{box-sizing:border-box}
+body{margin:0;padding:106px 14px 48px;font-family:"Segoe UI",system-ui,sans-serif;color:#3B281E;background:linear-gradient(125deg,#FFFDF8 0%,#FFE6A8 30%,#FFD0C7 65%,#BCEBFF 100%);background-attachment:fixed}
+#bar{position:fixed;top:0;left:0;right:0;z-index:20;padding:10px 14px;background:linear-gradient(90deg,#D99B26 0%,#F26A5A 52%,#38BDF8 100%);color:#FFFDF8;border-bottom:2px solid #FFFDF8}
+.row{max-width:860px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#prog{max-width:860px;margin:8px auto 0;height:8px;border-radius:99px;background:rgba(255,253,248,.4);overflow:hidden}
+#fill{display:block;height:100%;width:0;background:#FFFDF8;transition:width .3s}
+main{max-width:860px;margin:auto;display:grid;gap:16px}
+.card{background:#FFFDF8;border:2px solid #F2C46D;border-radius:22px;padding:20px;box-shadow:0 10px 24px rgba(217,155,38,.16)}
+.hero{text-align:center}
+h1{margin:6px 0;color:#B8522E}
+select,input,textarea{font:inherit;color:#3B281E;background:#FFFDF8;border:2px solid #F2C46D;border-radius:14px;padding:10px 12px}
+select{padding:6px 10px;border-color:#FFFDF8}
+textarea,input{width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{border:1px solid #FFFDF8;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;color:#FFFDF8;background:linear-gradient(135deg,#F26A5A 0%,#D99B26 100%)}
+.cielo{background:linear-gradient(135deg,#38BDF8 0%,#D99B26 100%)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+@media print{#bar,.btns{display:none!important}body{padding:10px;background:#FFFDF8}}
 </style>
 </head>
-<body class="fondo-cerezo">
-<style id="ui-taller-extra">
-body{padding-top:96px!important}
-#ao-bar{position:fixed;top:0;left:0;right:0;z-index:9999;padding:8px 12px;background:linear-gradient(90deg,#D99B26,#F26A5A 52%,#38BDF8);color:#FFFDF8;box-shadow:0 6px 20px rgba(242,106,90,.28);font-family:"Segoe UI",sans-serif}
-#ao-row{max-width:900px;margin:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
-#ao-prog{max-width:900px;margin:6px auto 0;height:8px;border-radius:99px;background:rgba(255,253,248,.38);overflow:hidden}
-#ao-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFFDF8,#FFE29A,#7DD3FC);transition:width .3s}
-.ao-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.ao-cierre{max-width:900px;margin:18px auto;padding:18px;border-radius:20px;background:linear-gradient(160deg,#FFFDF8,#FFE6DF);border:2px solid rgba(217,155,38,.55);font-family:"Segoe UI",sans-serif;color:#3B281E}
-.ao-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:10px}
-.ao-cierre input{width:100%;padding:9px;border-radius:12px;border:2px solid rgba(217,155,38,.55);background:#FFFDF8;color:#3B281E}
-#ao-bar button,.ao-btns button,.ao-cierre button{border-radius:99px;padding:7px 13px;font-weight:700;cursor:pointer;color:#FFFDF8;background:linear-gradient(135deg,#F26A5A,#D99B26);border:1px solid rgba(255,253,248,.85)}
-#ao-voz{border-radius:99px;padding:6px 10px;border:1px solid #FFFDF8;background:#FFFDF8;color:#3B281E}
-@media print{#ao-bar,.ao-btns,.ao-cierre button{display:none!important}body{padding-top:8px!important}}
-</style>
-<div id="ao-bar">
-  <div id="ao-row">
-    <select id="ao-voz">
+<body>
+<header id="bar">
+  <div class="row">
+    <select id="voz">
       <option value="es-CO-F">Español Colombia dulce · Mujer</option>
       <option value="es-CO-M">Español Colombia dulce · Hombre</option>
       <option value="en-US-F">English · Female</option>
       <option value="en-US-M">English · Male</option>
     </select>
-    <div class="ao-btns" style="margin:0">
-      <button type="button" id="ao-todo">🔊 Escuchar todo</button>
-      <button type="button" id="ao-stop">⏹ Detener</button>
+    <div class="btns" style="margin:0">
+      <button type="button" id="bTodo">🔊 Escuchar todo</button>
+      <button type="button" id="bStop" class="cielo">⏹ Detener</button>
     </div>
   </div>
-  <div id="ao-prog"><i id="ao-fill"></i></div>
-</div>
-
-<div class="sky" id="sky"></div>
-
-<div class="hoja">
-  <div class="badge">✦ Ejercicio Interactivo ✦</div>
-  <h1>¿Cómo me defino?</h1>
-  <div class="orn">❧ ♡ ❧</div>
-  <p class="sub">Escribe en tres renglones tu respuesta en cada espacio y luego presiona <strong>«🔊 Escuchar»</strong> para oír tus propias palabras en voz alta:</p>
-  <div class="def-card">
-    <div class="def-head">
-      <div class="def-left"><div class="chk">✔</div><div class="def-tit">Cómo me defino:</div></div>
-      <button type="button" class="btn-listen" onclick="speakField(event,this,'Cómo me defino: ','def1')">🔊 Escuchar mi respuesta</button>
-    </div>
-    <textarea id="def1" rows="3" placeholder="Escribe en tres renglones cómo te defines a ti mismo(a)..."></textarea>
-  </div>
-
-  <div class="def-card">
-    <div class="def-head">
-      <div class="def-left"><div class="chk">✔</div><div class="def-tit">Cómo me definen los demás:</div></div>
-      <button type="button" class="btn-listen" onclick="speakField(event,this,'Cómo me definen los demás: ','def2')">🔊 Escuchar mi respuesta</button>
-    </div>
-    <textarea id="def2" rows="3" placeholder="Escribe en tres renglones cómo te definen las personas que te rodean..."></textarea>
-  </div>
-
-  <div class="def-card">
-    <div class="def-head">
-      <div class="def-left"><div class="chk">✔</div><div class="def-tit">Lo que Dios dice que soy:</div></div>
-      <button type="button" class="btn-listen" onclick="speakField(event,this,'Lo que Dios dice que soy: ','def3')">🔊 Escuchar mi respuesta</button>
-    </div>
-    <textarea id="def3" rows="3" placeholder="Escribe en tres renglones lo que Dios dice que eres..."></textarea>
-  </div>
-
-  <div class="affirm-box">
-    <div class="affirm-kicker">✦ Escucha y repite en voz alta esta afirmación ✦</div>
-    <p class="affirm-quote">«Soy un proyecto, en el proceso de SER cada día más humano».</p>
-    <div class="affirm-btns">
-      <button type="button" class="btn-listen" onclick="speakText(event,this,'Soy un proyecto, en el proceso de ser cada día más humano.')">🔊 Escuchar afirmación</button>
-      <button type="button" id="btn-rep" class="btn-repeat" onclick="markRepeated(event,this)">💛 Ya la repetí en voz alta</button>
-      <button type="button" class="btn-listen" onclick="speakAllDef(event,this)">🔊 Escuchar todo mi ejercicio</button>
-    </div>
-  </div>
-
-  <div class="send-box" id="send-box">
-    <div style="font-weight:800;color:#6A4848;font-size:15.5px">✨ Enviar mi ejercicio terminado a Angélica ✨</div>
-    <div class="send-row">
-      <input id="p-nom" type="text" placeholder="Nombre completo *" style="flex:2;min-width:210px">
-      <input id="p-fec" type="text" style="flex:1;min-width:120px">
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px">
-      <button type="button" class="btn-enviar" onclick="enviarCorreoDef()">📤 1. ENVIAR AL CORREO</button>
-      <button type="button" class="btn-enviar" style="background:#0f766e;border-color:#80FFDB" onclick="avisarWhatsAppDef()">📲 2. AVISAR POR WHATSAPP</button>
-      <button type="button" class="btn-pdf" onclick="descargarPlantillaDef()">📸 Descargar Plantilla Llena (Imagen / PDF)</button>
-    </div>
-    <div id="p-msg" style="margin-top:10px;font-size:13.5px;font-weight:700"></div>
-  </div>
-</div>
-
-<form id="f-mail" method="POST" target="_blank" style="display:none">
-  <input type="hidden" name="_subject" id="m-sub">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="Taller" value="Ejercicio Interactivo: ¿Cómo me defino?">
-  <input type="hidden" name="Paciente" id="m-nom">
-  <input type="hidden" name="Fecha" id="m-fec">
-  <textarea name="Respuestas" id="m-res"></textarea>
-</form>
-
-<script src="https://cloudflare.com"></script>
+  <div id="prog"><i id="fill"></i></div>
+</header>
+<main id="app"></main>
 <script>
-const sky=document.getElementById('sky');for(let i=0;i<24;i++){const s=document.createElement('div');s.className='star';s.textContent='✦';s.style.fontSize=(10+Math.random()*10).toFixed(0)+'px';s.style.left=(3+Math.random()*94)+'%';s.style.top=(4+Math.random()*92)+'%';s.style.animationDelay=(Math.random()*3).toFixed(2)+'s';sky.appendChild(s);}
-window.addEventListener('load',()=>{document.getElementById('p-fec').value=new Date().toLocaleDateString('es-CO');});
-function chimeDef(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(528,c.currentTime);o.frequency.exponentialRampToValueAtTime(1056,c.currentTime+.22);g.gain.setValueAtTime(.06,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.28);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.28);}catch(e){}}
-function burstDef(ev){chimeDef();if(!ev)return;for(let i=0;i<10;i++){const sp=document.createElement('div');sp.className='spark';sp.textContent='✦';sp.style.left=ev.clientX+'px';sp.style.top=ev.clientY+'px';const a=(Math.PI*2*i)/10,d=30+Math.random()*45;sp.style.setProperty('--dx',Math.cos(a)*d+'px');sp.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(sp);setTimeout(()=>sp.remove(),760);}}
-function getCoVoice(){const vs=window.speechSynthesis.getVoices();return vs.find(v=>/salom[eé]|ximena|soledad/i.test(v.name)&&v.lang.includes('CO'))||vs.find(v=>v.lang.includes('es-CO')&&!/gonzalo|male/i.test(v.name))||vs.find(v=>/dalia|paulina|paloma|elena|camila|lupe|mia|google español/i.test(v.name))||vs.find(v=>v.lang.startsWith('es'));}
-function speakText(ev,btn,texto){burstDef(ev);if(!('speechSynthesis'in window))return;document.querySelectorAll('.btn-listen').forEach(b=>b.classList.remove('speaking'));if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();return;}const u=new SpeechSynthesisUtterance(texto);u.lang='es-CO';u.rate=.9;u.pitch=1.12;const v=getCoVoice();if(v)u.voice=v;btn.classList.add('speaking');u.onend=()=>btn.classList.remove('speaking');window.speechSynthesis.speak(u);}
-function speakField(ev,btn,pref,id){const val=document.getElementById(id).value.trim();speakText(ev,btn,val?pref+val:'Aún no has escrito tu respuesta en este espacio.');}
-function markRepeated(ev,btn){burstDef(ev);btn.classList.toggle('done');btn.textContent=btn.classList.contains('done')?'✨ ¡Afirmación declarada con fe!':'💛 Ya la repetí en voz alta';}
-function speakAllDef(ev,btn){const d1=document.getElementById('def1').value.trim(),d2=document.getElementById('def2').value.trim(),d3=document.getElementById('def3').value.trim();let full='Ejercicio: ¿Cómo me defino?... ';if(d1)full+='Cómo me defino: '+d1+'... ';if(d2)full+='Cómo me definen los demás: '+d2+'... ';if(d3)full+='Lo que Dios dice que soy: '+d3+'... ';full+='Afirmación: Soy un proyecto, en el proceso de ser cada día más humano.';speakText(ev,btn,full);}
-if('speechSynthesis'in window)window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
-function descargarPlantillaDef(){const sb=document.getElementById('send-box'),ab=document.querySelector('.affirm-btns');sb.style.display='none';ab.style.display='none';document.querySelectorAll('.btn-listen').forEach(b=>b.style.display='none');if(typeof html2canvas!=='undefined'){html2canvas(document.querySelector('.hoja'),{scale:2,backgroundColor:'#FFFDF9'}).then(cv=>{sb.style.display='block';ab.style.display='flex';document.querySelectorAll('.btn-listen').forEach(b=>b.style.display='inline-block');const n=(document.getElementById('p-nom').value.trim()||'Paciente').replace(/\s+/g,'_'),a=document.createElement('a');a.download='Como_me_defino_'+n+'.png';a.href=cv.toDataURL('image/png');a.click();});}else{sb.style.display='block';window.print();}}
-function enviarCorreoDef(){const nom=document.getElementById('p-nom').value.trim(),fec=document.getElementById('p-fec').value.trim(),msg=document.getElementById('p-msg');if(!nom){msg.style.color='#b91c1c';msg.textContent='⚠️ Por favor escribe tu nombre completo antes de enviar.';return;}const res='Cómo me defino:\n'+(document.getElementById('def1').value.trim()||'Sin responder')+'\n\nCómo me definen los demás:\n'+(document.getElementById('def2').value.trim()||'Sin responder')+'\n\nLo que Dios dice que soy:\n'+(document.getElementById('def3').value.trim()||'Sin responder');const f=document.getElementById('f-mail');f.action='https://formsubmit'+'.co/'+'docangelica2411'+'@'+'gmail.com';document.getElementById('m-sub').value='Ejercicio ¿Cómo me defino? — '+nom;document.getElementById('m-nom').value=nom;document.getElementById('m-fec').value=fec;document.getElementById('m-res').value=res;f.submit();msg.style.color='#0f766e';msg.textContent='✅ ¡Enviado al correo! Ahora presiona "2. AVISAR POR WHATSAPP".';}
-function avisarWhatsAppDef(){const nom=document.getElementById('p-nom').value.trim()||'un paciente',fec=document.getElementById('p-fec').value.trim(),wa=encodeURIComponent('Hola Angélica, soy *'+nom+'*. Acabo de completar y enviar a tu correo mi ejercicio: *¿Cómo me defino?* (Fecha: '+fec+'). ✨'),tel='573004219017';window.open('https://api.whatsapp'+'.com/send?phone='+tel+'&text='+wa,'_blank');}
-</script>
-<script id="ao-script">
-(()=>{
-  const K="ao_defino_orig_v1", $=id=>document.getElementById(id);
-  const campos=[...document.querySelectorAll("textarea")];
-  let voices=[]; const lv=()=>{voices=speechSynthesis.getVoices()||[]};
-  lv(); speechSynthesis.onvoiceschanged=lv;
-  const rxF=/salome|camila|paulina|sofia|maria|paloma|elvira|aria|jenny|libby|samantha|sabina|helena|zira|female/i;
-  const rxM=/gonzalo|jorge|diego|carlos|alvaro|tomas|andres|guy|ryan|george|pablo|david|daniel|mark|male/i;
-  const pick=val=>{
-    lv();
-    const es=val.startsWith("es"), fem=val.endsWith("F");
-    const nat=voices.filter(x=>/natural|online|google|neural/i.test(x.name));
-    const base=(nat.length?nat:voices).filter(x=>x.lang.toLowerCase().startsWith(es?"es":"en"));
-    const pool=base.length?base:voices.filter(x=>x.lang.toLowerCase().startsWith(es?"es":"en"));
-    const co=es?pool.filter(x=>/es-co/i.test(x.lang)):pool;
-    const ord=co.length?co:pool;
-    return ord.find(x=>(fem?rxF:rxM).test(x.name))||pool.find(x=>(fem?rxF:rxM).test(x.name))||ord[0]||voices[0];
-  };
-  const hablar=t=>{
-    speechSynthesis.cancel();
-    const val=$("ao-voz").value, u=new SpeechSynthesisUtterance(t), vc=pick(val);
-    if(vc){u.voice=vc; u.lang=vc.lang;} else {u.lang=val.startsWith("es")?"es-CO":"en-US";}
-    u.rate=0.96; u.pitch=1.0;
-    speechSynthesis.speak(u);
-  };
-  $("ao-voz").onchange=()=>{
-    const es=$("ao-voz").value.startsWith("es");
-    hablar(es?"Hola, te acompaño en este taller.":"Hello, I am with you in this workshop.");
-  };
-  campos.forEach((el,i)=>{
-    if(!el.id)el.id="ao-q"+(i+1);
-    const w=document.createElement("div"); w.className="ao-btns";
-    const b1=document.createElement("button"); b1.type="button"; b1.textContent="🔊 Escuchar";
-    b1.onclick=()=>hablar(el.value||"Espacio vacío");
-    const b2=document.createElement("button"); b2.type="button"; b2.textContent="🗣️ Mi respuesta";
-    b2.onclick=()=>{
-      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-      if(!SR)return alert("Usa Chrome o Edge para dictar.");
-      const r=new SR(); r.lang=$("ao-voz").value.startsWith("es")?"es-CO":"en-US";
-      r.onresult=e=>{el.value=(el.value+" "+e.results[0][0].transcript).trim(); save()};
-      r.start();
-    };
-    w.append(b1,b2); el.after(w);
+const K="ao_cap2_defino_bilingue",$=id=>document.getElementById(id);
+const TX={
+  es:{
+    kicker:"Capítulo 2 · Actividad",
+    title:"Definición personal",
+    sub:"Anota tres líneas por bloque y reprodúcelas en audio.",
+    qs:["1. Tu propia mirada","2. Mirada de otras personas","3. Mirada espiritual"],
+    afirm:"Proyecto humano en crecimiento diario.",
+    rep:"Confirmar repetición",
+    listen:"🔊 Escuchar",mic:"🗣️ Mi respuesta",
+    all:"🔊 Escuchar todo",stop:"⏹ Detener",
+    nom:"Nombre completo *",fec:"Fecha",
+    mail:"Correo",wa:"WhatsApp",pdf:"Imprimir/Guardar PDF",rst:"Reiniciar"
+  },
+  en:{
+    kicker:"Chapter 2 · Activity",
+    title:"Self definition",
+    sub:"Write three lines per box and play them aloud.",
+    qs:["1. Your own view","2. View from other people","3. Spiritual view"],
+    afirm:"Human project growing each day.",
+    rep:"Confirm spoken practice",
+    listen:"🔊 Listen",mic:"🗣️ My answer",
+    all:"🔊 Listen all",stop:"⏹ Stop",
+    nom:"Full name *",fec:"Date",
+    mail:"Email",wa:"WhatsApp",pdf:"Print/Save PDF",rst:"Reset"
+  }
+};
+let st={nom:"",fec:new Date().toISOString().slice(0,10),r:["","",""],ok:false};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const lang=()=>$("voz").value.startsWith("es")?"es":"en";
+const save=()=>{localStorage.setItem(K,JSON.stringify(st));prog()};
+const prog=()=>{
+  const n=st.r.filter(x=>x.trim()).length+(st.nom.trim()?1:0)+(st.ok?1:0);
+  $("fill").style.width=(n/5*100)+"%";
+};
+function vozReal(val){
+  const vs=speechSynthesis.getVoices()||[];
+  const es=val.startsWith("es"),fem=val.endsWith("F");
+  const pool=vs.filter(v=>v.lang.toLowerCase().slice(0,2)===(es?"es":"en"));
+  const nat=pool.filter(v=>/online|natural|neural|google/i.test(v.name));
+  const lista=nat.length?nat:pool;
+  const rxF=/salome|camila|dalia|elvira|paloma|helena|sabina|paulina|sofia|maria|aria|jenny|ava|emma|sonia|libby|samantha/i;
+  const rxM=/gonzalo|alvaro|jorge|tomas|alonso|diego|carlos|andres|andrew|brian|christopher|guy|ryan|eric|roger|steffan/i;
+  const f=lista.filter(v=>rxF.test(v.name));
+  const m=lista.filter(v=>rxM.test(v.name));
+  return fem?(f[0]||lista[0]||null):(m[0]||f[0]||lista[0]||null);
+}
+function hablar(txt){
+  speechSynthesis.cancel();
+  const val=$("voz").value,u=new SpeechSynthesisUtterance(txt),vc=vozReal(val);
+  u.lang=val.startsWith("es")?"es-CO":"en-US";
+  if(vc){u.voice=vc;u.lang=vc.lang}
+  u.pitch=1.0;u.rate=0.96;
+  speechSynthesis.speak(u);
+}
+function render(){
+  const L=lang(),t=TX[L];
+  document.documentElement.lang=L;
+  $("bTodo").textContent=t.all;$("bStop").textContent=t.stop;
+  $("app").innerHTML=
+    `<section class="card hero"><p><b>${t.kicker}</b></p><h1>${t.title}</h1><p>${t.sub}</p></section>`+
+    t.qs.map((q,i)=>`<section class="card"><label for="q${i}"><b>${q}</b></label><textarea id="q${i}" rows="3">${st.r[i]||""}</textarea><div class="btns"><button type="button" data-r="${i}">${t.listen}</button><button type="button" data-m="${i}" class="cielo">${t.mic}</button></div></section>`).join("")+
+    `<section class="card hero"><p><b>${t.afirm}</b></p><div class="btns" style="justify-content:center"><button type="button" id="bAf">${t.listen}</button><button type="button" id="bOk" class="cielo">${t.rep}</button></div></section>`+
+    `<section class="card"><div class="grid2"><div><label for="nom"><b>${t.nom}</b></label><input id="nom" value="${st.nom}"></div><div><label for="fec"><b>${t.fec}</b></label><input id="fec" type="date" value="${st.fec}"></div></div><div class="btns"><button type="button" id="bMail">${t.mail}</button><button type="button" id="bWa">${t.wa}</button><button type="button" id="bPdf" class="cielo">${t.pdf}</button><button type="button" id="bRst">${t.rst}</button></div></section>`;
+  t.qs.forEach((_,i)=>$("q"+i).oninput=e=>{st.r[i]=e.target.value;save()});
+  $("nom").oninput=e=>{st.nom=e.target.value;save()};
+  $("fec").oninput=e=>{st.fec=e.target.value;save()};
+  $("bAf").onclick=()=>hablar(t.afirm);
+  $("bOk").onclick=()=>{st.ok=true;save()};
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const i=+b.dataset.r;hablar(st.r[i].trim()||t.qs[i])});
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR)return alert("Chrome / Edge");
+    const r=new SR();r.lang=L==="es"?"es-CO":"en-US";
+    r.onresult=e=>{const i=+b.dataset.m;st.r[i]=(st.r[i]+" "+e.results[0][0].transcript).trim();render();save()};
+    r.start();
   });
-  const sec=document.createElement("section"); sec.className="ao-cierre";
-  sec.innerHTML='<div class="ao-grid"><div><label for="ao-nom"><b>Nombre completo *</b></label><input id="ao-nom" required></div><div><label for="ao-fec"><b>Fecha</b></label><input id="ao-fec" type="date"></div></div><div class="ao-btns"><button type="button" id="ao-mail">Correo</button><button type="button" id="ao-wa">WhatsApp</button><button type="button" id="ao-pdf">Imprimir/Guardar PDF</button><button type="button" id="ao-rst">Reiniciar</button></div>';
-  document.body.appendChild(sec);
-  const prog=()=>{
-    const tot=campos.length+1;
-    let ok=campos.filter(c=>c.value.trim()).length+($("ao-nom").value.trim()?1:0);
-    $("ao-fill").style.width=(ok/tot*100)+"%";
+  const res=()=>st.nom+" | "+st.fec+"\n"+st.r.map((x,i)=>(i+1)+". "+x).join("\n");
+  $("bMail").onclick=()=>{
+    if(!st.nom.trim())return alert(t.nom);
+    location.href="mailto:"+"docangelica2411"+"@"+"gmail.com"+"?subject="+encodeURIComponent(t.title)+"&body="+encodeURIComponent(res());
   };
-  const save=()=>{
-    const d={nom:$("ao-nom").value,fec:$("ao-fec").value,c:campos.map(c=>c.value)};
-    localStorage.setItem(K,JSON.stringify(d)); prog();
-  };
-  try{
-    const s=JSON.parse(localStorage.getItem(K)||"{}");
-    if(s.nom)$("ao-nom").value=s.nom;
-    if(s.fec)$("ao-fec").value=s.fec;
-    (s.c||[]).forEach((v,i)=>{if(campos[i])campos[i].value=v});
-  }catch(e){}
-  if(!$("ao-fec").value)$("ao-fec").value=new Date().toISOString().slice(0,10);
-  [...campos,$("ao-nom"),$("ao-fec")].forEach(x=>x.addEventListener("input",save)); prog();
-  $("ao-todo").onclick=()=>hablar(campos.map(c=>c.value).filter(Boolean).join(". ")||document.body.innerText.slice(0,600));
-  $("ao-stop").onclick=()=>speechSynthesis.cancel();
-  const res=()=>"Nombre: "+$("ao-nom").value+"\nFecha: "+$("ao-fec").value+"\n"+campos.map((c,i)=>(i+1)+") "+c.value).join("\n");
-  const png=()=>{
-    const cv=document.createElement("canvas"); cv.width=1080; cv.height=1080;
-    const g=cv.getContext("2d"), gr=g.createLinearGradient(0,0,1080,1080);
-    gr.addColorStop(0,"#FFF3D1"); gr.addColorStop(.5,"#FFDCD1"); gr.addColorStop(1,"#CBEFFF");
-    g.fillStyle=gr; g.fillRect(0,0,1080,1080);
-    g.fillStyle="#FFFDF8"; g.fillRect(56,56,968,968);
-    g.strokeStyle="#D99B26"; g.lineWidth=8; g.strokeRect(56,56,968,968);
-    g.fillStyle="#B8522E"; g.font="bold 44px Segoe UI"; g.fillText("¿Cómo me defino?",96,140);
-    g.fillStyle="#3B281E"; g.font="27px Segoe UI"; let y=215;
-    res().split("\n").forEach(ln=>{for(let i=0;i<ln.length;i+=52){g.fillText(ln.slice(i,i+52),96,y);y+=40}y+=14});
-    const a=document.createElement("a"); a.download="tarjeta-como-me-defino.png"; a.href=cv.toDataURL("image/png"); a.click();
-  };
-  $("ao-mail").onclick=()=>{
-    if(!$("ao-nom").value.trim())return alert("Escribe tu Nombre completo.");
-    location.href="mailto:"+"docangelica2411"+"@"+"gmail.com"+"?subject="+encodeURIComponent("Taller: ¿Cómo me defino?")+"&body="+encodeURIComponent(res());
-  };
-  $("ao-wa").onclick=()=>{
-    if(!$("ao-nom").value.trim())return alert("Escribe tu Nombre completo.");
-    png();
+  $("bWa").onclick=()=>{
+    if(!st.nom.trim())return alert(t.nom);
+    const cv=document.createElement("canvas");cv.width=1080;cv.height=1080;
+    const g=cv.getContext("2d"),gr=g.createLinearGradient(0,0,1080,1080);
+    gr.addColorStop(0,"#FFFDF8");gr.addColorStop(.5,"#FFE6A8");gr.addColorStop(1,"#BCEBFF");
+    g.fillStyle=gr;g.fillRect(0,0,1080,1080);
+    g.fillStyle="#FFFDF8";g.fillRect(56,56,968,968);
+    g.strokeStyle="#D99B26";g.lineWidth=8;g.strokeRect(56,56,968,968);
+    g.fillStyle="#B8522E";g.font="bold 44px Segoe UI";g.fillText(t.title,96,140);
+    g.fillStyle="#3B281E";g.font="26px Segoe UI";let y=210;
+    res().split("\n").forEach(ln=>{for(let i=0;i<ln.length;i+=54){g.fillText(ln.slice(i,i+54),96,y);y+=38}y+=12});
+    const a=document.createElement("a");a.download="tarjeta-capitulo-2.png";a.href=cv.toDataURL("image/png");a.click();
     window.open("https:"+"/"+"/"+"wa.me/"+"573004219017?text="+encodeURIComponent(res()),"_blank");
   };
-  $("ao-pdf").onclick=()=>window.print();
-  $("ao-rst").onclick=()=>{localStorage.removeItem(K);location.reload()};
-})();
+  $("bPdf").onclick=()=>window.print();
+  $("bRst").onclick=()=>{localStorage.removeItem(K);location.reload()};
+  prog();
+}
+$("voz").oninput=$("voz").onchange=()=>{render();hablar(lang()==="es"?"Listo en español.":"Ready in English.")};
+$("bTodo").onclick=()=>{const t=TX[lang()];hablar(t.qs.map((q,i)=>q+". "+(st.r[i]||"")).join(" ")+" "+t.afirm)};
+$("bStop").onclick=()=>speechSynthesis.cancel();
+render();
 </script>
-
-
-
-
-
-<script id="ao-bilingue-defino">
-(()=>{
-  const sel=document.getElementById("ao-voz");
-  if(!sel)return;
-  const pares=[
-    ["Ejercicio Interactivo: ¿Cómo me defino?","Interactive Exercise: How Do I Define Myself?"],
-    ["✦ Ejercicio Interactivo ✦","✦ Interactive Exercise ✦"],
-    ["¿Cómo me defino?","How Do I Define Myself?"],
-    ["Escribe en tres renglones tu respuesta en cada espacio y luego presiona","Write your answer in three lines in each space and then press"],
-    ["para oír tus propias palabras en voz alta:","to hear your own words aloud:"],
-    ["Cómo me defino:","How I define myself:"],
-    ["Cómo me definen los demás:","How others define me:"],
-    ["Lo que Dios dice que soy:","What God says I am:"],
-    ["✦ Escucha y repite en voz alta esta afirmación ✦","✦ Listen and repeat this affirmation aloud ✦"],
-    ["«Soy un proyecto, en el proceso de SER cada día más humano».","“I am a project, in the process of BEING more human every day.”"],
-    ["Escuchar afirmación","Listen to affirmation"],
-    ["Ya la repetí en voz alta","I already repeated it aloud"],
-    ["Escuchar todo mi ejercicio","Listen to my entire exercise"],
-    ["Escuchar mi respuesta","Listen to my answer"],
-    ["Enviar mi ejercicio terminado a Angélica","Send my completed exercise to Angélica"],
-    ["1. ENVIAR AL CORREO","1. SEND BY EMAIL"],
-    ["2. AVISAR POR WHATSAPP","2. NOTIFY ON WHATSAPP"],
-    ["Descargar Plantilla Llena (Imagen / PDF)","Download Filled Template (Image / PDF)"],
-    ["Nombre completo *","Full name *"],
-    ["Fecha","Date"],
-    ["Imprimir/Guardar PDF","Print/Save PDF"],
-    ["Reiniciar","Reset"],
-    ["Correo","Email"],
-    ["Mi respuesta","My answer"],
-    ["Escuchar todo","Listen all"],
-    ["Escuchar","Listen"],
-    ["Detener","Stop"]
-  ];
-  const aplicar=()=>{
-    const es=sel.value.startsWith("es");
-    document.documentElement.lang=es?"es":"en";
-    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-    let node;
-    while(node=w.nextNode()){
-      const p=node.parentElement;
-      if(!p||/SCRIPT|STYLE|TEXTAREA|INPUT|SELECT/.test(p.tagName))continue;
-      let t=node.nodeValue;
-      for(const [a,b] of pares){
-        t=es?t.split(b).join(a):t.split(a).join(b);
-      }
-      node.nodeValue=t;
-    }
-  };
-  sel.addEventListener("change",aplicar);
-  sel.addEventListener("input",aplicar);
-})();
-</script>
-
 </body>
 </html>
-
-
-
-
-
-
-
-
