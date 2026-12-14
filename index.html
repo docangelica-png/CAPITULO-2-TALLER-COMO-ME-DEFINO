@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -130,8 +130,92 @@
     .hoja{box-shadow:none;border:2px solid #D8AB4E}
   }
 </style>
+<style id="color-vivo-extra">
+body {
+  background: linear-gradient(125deg, #FFFDF8 0%, #FFE6A8 28%, #FFD0C7 62%, #BCEBFF 100%) !important;
+  background-size: 160% 160% !important;
+  animation: luzCelestial 14s ease-in-out infinite alternate !important;
+  color: #3B281E !important;
+}
+@keyframes luzCelestial {
+  0% { background-position: 0% 40%; }
+  100% { background-position: 100% 60%; }
+}
+header, nav, .topbar, .barra-superior {
+  background: linear-gradient(90deg, #D99B26 0%, #F26A5A 52%, #38BDF8 100%) !important;
+  color: #FFFDF8 !important;
+  border-bottom: 2px solid #FFFDF8 !important;
+}
+section, article, .card, .tarjeta, .pregunta, fieldset {
+  background: #FFFDF8 !important;
+  border: 2px solid #F2C46D !important;
+  box-shadow: 0 10px 24px rgba(217,155,38,.18), 0 4px 12px rgba(242,106,90,.12) !important;
+}
+button, .btn {
+  background: linear-gradient(135deg, #F26A5A 0%, #D99B26 100%) !important;
+  color: #FFFDF8 !important;
+  border: 1px solid #FFFDF8 !important;
+}
+</style>
+
+
+<style id="ao-fondos-svg">
+body.fondo-cerezo, body.fondo-otono, body.fondo-acuarela, body.fondo-amanecer {
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+body.fondo-cerezo {
+  background-color: #FFFDF8 !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23D6F1FF'/><stop offset='.55' stop-color='%23FFFDF8'/><stop offset='1' stop-color='%23F2D3D3'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23g)'/><path d='M-20 120 Q240 160 470 70 M1220 680 Q930 620 740 720' stroke='%23915F57' stroke-width='7' fill='none' opacity='.45'/><g fill='%23F26A5A' opacity='.42'><circle cx='180' cy='135' r='34'/><circle cx='220' cy='115' r='26'/><circle cx='355' cy='105' r='30'/><circle cx='980' cy='655' r='38'/><circle cx='920' cy='685' r='26'/></g><g fill='%23EEB0B2' opacity='.55'><circle cx='210' cy='155' r='22'/><circle cx='390' cy='90' r='20'/><circle cx='1030' cy='635' r='28'/></g></svg>") !important;
+}
+body.fondo-otono {
+  background-color: #FFFDF8 !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><defs><linearGradient id='o' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFFDF8'/><stop offset='.5' stop-color='%23FFE8BD'/><stop offset='1' stop-color='%23FAD4B4'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23o)'/><g opacity='.48'><ellipse cx='160' cy='160' rx='72' ry='30' transform='rotate(28 160 160)' fill='%23D99B26'/><ellipse cx='250' cy='230' rx='60' ry='24' transform='rotate(-22 250 230)' fill='%23F26A5A'/><ellipse cx='1020' cy='610' rx='80' ry='32' transform='rotate(-25 1020 610)' fill='%23D99B26'/><ellipse cx='930' cy='680' rx='58' ry='22' transform='rotate(20 930 680)' fill='%23E77E80'/></g></svg>") !important;
+}
+body.fondo-acuarela {
+  background-color: #FFFDF8 !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><rect width='1200' height='800' fill='%23FFFDF8'/><circle cx='180' cy='140' r='280' fill='%23F26A5A' opacity='.24'/><circle cx='1040' cy='150' r='290' fill='%2338BDF8' opacity='.24'/><circle cx='980' cy='700' r='260' fill='%23D99B26' opacity='.22'/><circle cx='220' cy='690' r='250' fill='%23EEB0B2' opacity='.26'/></svg>") !important;
+}
+body.fondo-amanecer {
+  background-color: #FFFDF8 !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23BDE9FF'/><stop offset='.48' stop-color='%23FFFDF8'/><stop offset='.78' stop-color='%23FFE0A3'/><stop offset='1' stop-color='%23F6C2BC'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23a)'/><circle cx='860' cy='300' r='130' fill='%23FFF6D6' opacity='.85'/><path d='M0 590 Q320 510 640 580 T1200 560 L1200 800 L0 800 Z' fill='%23FFFDF8' opacity='.75'/></svg>") !important;
+}
+
+
+</style>
 </head>
-<body>
+<body class="fondo-cerezo">
+<style id="ui-taller-extra">
+body{padding-top:96px!important}
+#ao-bar{position:fixed;top:0;left:0;right:0;z-index:9999;padding:8px 12px;background:linear-gradient(90deg,#D99B26,#F26A5A 52%,#38BDF8);color:#FFFDF8;box-shadow:0 6px 20px rgba(242,106,90,.28);font-family:"Segoe UI",sans-serif}
+#ao-row{max-width:900px;margin:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+#ao-prog{max-width:900px;margin:6px auto 0;height:8px;border-radius:99px;background:rgba(255,253,248,.38);overflow:hidden}
+#ao-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFFDF8,#FFE29A,#7DD3FC);transition:width .3s}
+.ao-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.ao-cierre{max-width:900px;margin:18px auto;padding:18px;border-radius:20px;background:linear-gradient(160deg,#FFFDF8,#FFE6DF);border:2px solid rgba(217,155,38,.55);font-family:"Segoe UI",sans-serif;color:#3B281E}
+.ao-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:10px}
+.ao-cierre input{width:100%;padding:9px;border-radius:12px;border:2px solid rgba(217,155,38,.55);background:#FFFDF8;color:#3B281E}
+#ao-bar button,.ao-btns button,.ao-cierre button{border-radius:99px;padding:7px 13px;font-weight:700;cursor:pointer;color:#FFFDF8;background:linear-gradient(135deg,#F26A5A,#D99B26);border:1px solid rgba(255,253,248,.85)}
+#ao-voz{border-radius:99px;padding:6px 10px;border:1px solid #FFFDF8;background:#FFFDF8;color:#3B281E}
+@media print{#ao-bar,.ao-btns,.ao-cierre button{display:none!important}body{padding-top:8px!important}}
+</style>
+<div id="ao-bar">
+  <div id="ao-row">
+    <select id="ao-voz">
+      <option value="es-CO-F">Español Colombia dulce · Mujer</option>
+      <option value="es-CO-M">Español Colombia dulce · Hombre</option>
+      <option value="en-US-F">English · Female</option>
+      <option value="en-US-M">English · Male</option>
+    </select>
+    <div class="ao-btns" style="margin:0">
+      <button type="button" id="ao-todo">🔊 Escuchar todo</button>
+      <button type="button" id="ao-stop">⏹ Detener</button>
+    </div>
+  </div>
+  <div id="ao-prog"><i id="ao-fill"></i></div>
+</div>
+
 <div class="sky" id="sky"></div>
 
 <div class="hoja">
@@ -213,5 +297,163 @@ function descargarPlantillaDef(){const sb=document.getElementById('send-box'),ab
 function enviarCorreoDef(){const nom=document.getElementById('p-nom').value.trim(),fec=document.getElementById('p-fec').value.trim(),msg=document.getElementById('p-msg');if(!nom){msg.style.color='#b91c1c';msg.textContent='⚠️ Por favor escribe tu nombre completo antes de enviar.';return;}const res='Cómo me defino:\n'+(document.getElementById('def1').value.trim()||'Sin responder')+'\n\nCómo me definen los demás:\n'+(document.getElementById('def2').value.trim()||'Sin responder')+'\n\nLo que Dios dice que soy:\n'+(document.getElementById('def3').value.trim()||'Sin responder');const f=document.getElementById('f-mail');f.action='https://formsubmit'+'.co/'+'docangelica2411'+'@'+'gmail.com';document.getElementById('m-sub').value='Ejercicio ¿Cómo me defino? — '+nom;document.getElementById('m-nom').value=nom;document.getElementById('m-fec').value=fec;document.getElementById('m-res').value=res;f.submit();msg.style.color='#0f766e';msg.textContent='✅ ¡Enviado al correo! Ahora presiona "2. AVISAR POR WHATSAPP".';}
 function avisarWhatsAppDef(){const nom=document.getElementById('p-nom').value.trim()||'un paciente',fec=document.getElementById('p-fec').value.trim(),wa=encodeURIComponent('Hola Angélica, soy *'+nom+'*. Acabo de completar y enviar a tu correo mi ejercicio: *¿Cómo me defino?* (Fecha: '+fec+'). ✨'),tel='573004219017';window.open('https://api.whatsapp'+'.com/send?phone='+tel+'&text='+wa,'_blank');}
 </script>
+<script id="ao-script">
+(()=>{
+  const K="ao_defino_orig_v1", $=id=>document.getElementById(id);
+  const campos=[...document.querySelectorAll("textarea")];
+  let voices=[]; const lv=()=>{voices=speechSynthesis.getVoices()||[]};
+  lv(); speechSynthesis.onvoiceschanged=lv;
+  const rxF=/salome|camila|paulina|sofia|maria|paloma|elvira|aria|jenny|libby|samantha|sabina|helena|zira|female/i;
+  const rxM=/gonzalo|jorge|diego|carlos|alvaro|tomas|andres|guy|ryan|george|pablo|david|daniel|mark|male/i;
+  const pick=val=>{
+    lv();
+    const es=val.startsWith("es"), fem=val.endsWith("F");
+    const nat=voices.filter(x=>/natural|online|google|neural/i.test(x.name));
+    const base=(nat.length?nat:voices).filter(x=>x.lang.toLowerCase().startsWith(es?"es":"en"));
+    const pool=base.length?base:voices.filter(x=>x.lang.toLowerCase().startsWith(es?"es":"en"));
+    const co=es?pool.filter(x=>/es-co/i.test(x.lang)):pool;
+    const ord=co.length?co:pool;
+    return ord.find(x=>(fem?rxF:rxM).test(x.name))||pool.find(x=>(fem?rxF:rxM).test(x.name))||ord[0]||voices[0];
+  };
+  const hablar=t=>{
+    speechSynthesis.cancel();
+    const val=$("ao-voz").value, u=new SpeechSynthesisUtterance(t), vc=pick(val);
+    if(vc){u.voice=vc; u.lang=vc.lang;} else {u.lang=val.startsWith("es")?"es-CO":"en-US";}
+    u.rate=0.96; u.pitch=1.0;
+    speechSynthesis.speak(u);
+  };
+  $("ao-voz").onchange=()=>{
+    const es=$("ao-voz").value.startsWith("es");
+    hablar(es?"Hola, te acompaño en este taller.":"Hello, I am with you in this workshop.");
+  };
+  campos.forEach((el,i)=>{
+    if(!el.id)el.id="ao-q"+(i+1);
+    const w=document.createElement("div"); w.className="ao-btns";
+    const b1=document.createElement("button"); b1.type="button"; b1.textContent="🔊 Escuchar";
+    b1.onclick=()=>hablar(el.value||"Espacio vacío");
+    const b2=document.createElement("button"); b2.type="button"; b2.textContent="🗣️ Mi respuesta";
+    b2.onclick=()=>{
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR)return alert("Usa Chrome o Edge para dictar.");
+      const r=new SR(); r.lang=$("ao-voz").value.startsWith("es")?"es-CO":"en-US";
+      r.onresult=e=>{el.value=(el.value+" "+e.results[0][0].transcript).trim(); save()};
+      r.start();
+    };
+    w.append(b1,b2); el.after(w);
+  });
+  const sec=document.createElement("section"); sec.className="ao-cierre";
+  sec.innerHTML='<div class="ao-grid"><div><label for="ao-nom"><b>Nombre completo *</b></label><input id="ao-nom" required></div><div><label for="ao-fec"><b>Fecha</b></label><input id="ao-fec" type="date"></div></div><div class="ao-btns"><button type="button" id="ao-mail">Correo</button><button type="button" id="ao-wa">WhatsApp</button><button type="button" id="ao-pdf">Imprimir/Guardar PDF</button><button type="button" id="ao-rst">Reiniciar</button></div>';
+  document.body.appendChild(sec);
+  const prog=()=>{
+    const tot=campos.length+1;
+    let ok=campos.filter(c=>c.value.trim()).length+($("ao-nom").value.trim()?1:0);
+    $("ao-fill").style.width=(ok/tot*100)+"%";
+  };
+  const save=()=>{
+    const d={nom:$("ao-nom").value,fec:$("ao-fec").value,c:campos.map(c=>c.value)};
+    localStorage.setItem(K,JSON.stringify(d)); prog();
+  };
+  try{
+    const s=JSON.parse(localStorage.getItem(K)||"{}");
+    if(s.nom)$("ao-nom").value=s.nom;
+    if(s.fec)$("ao-fec").value=s.fec;
+    (s.c||[]).forEach((v,i)=>{if(campos[i])campos[i].value=v});
+  }catch(e){}
+  if(!$("ao-fec").value)$("ao-fec").value=new Date().toISOString().slice(0,10);
+  [...campos,$("ao-nom"),$("ao-fec")].forEach(x=>x.addEventListener("input",save)); prog();
+  $("ao-todo").onclick=()=>hablar(campos.map(c=>c.value).filter(Boolean).join(". ")||document.body.innerText.slice(0,600));
+  $("ao-stop").onclick=()=>speechSynthesis.cancel();
+  const res=()=>"Nombre: "+$("ao-nom").value+"\nFecha: "+$("ao-fec").value+"\n"+campos.map((c,i)=>(i+1)+") "+c.value).join("\n");
+  const png=()=>{
+    const cv=document.createElement("canvas"); cv.width=1080; cv.height=1080;
+    const g=cv.getContext("2d"), gr=g.createLinearGradient(0,0,1080,1080);
+    gr.addColorStop(0,"#FFF3D1"); gr.addColorStop(.5,"#FFDCD1"); gr.addColorStop(1,"#CBEFFF");
+    g.fillStyle=gr; g.fillRect(0,0,1080,1080);
+    g.fillStyle="#FFFDF8"; g.fillRect(56,56,968,968);
+    g.strokeStyle="#D99B26"; g.lineWidth=8; g.strokeRect(56,56,968,968);
+    g.fillStyle="#B8522E"; g.font="bold 44px Segoe UI"; g.fillText("¿Cómo me defino?",96,140);
+    g.fillStyle="#3B281E"; g.font="27px Segoe UI"; let y=215;
+    res().split("\n").forEach(ln=>{for(let i=0;i<ln.length;i+=52){g.fillText(ln.slice(i,i+52),96,y);y+=40}y+=14});
+    const a=document.createElement("a"); a.download="tarjeta-como-me-defino.png"; a.href=cv.toDataURL("image/png"); a.click();
+  };
+  $("ao-mail").onclick=()=>{
+    if(!$("ao-nom").value.trim())return alert("Escribe tu Nombre completo.");
+    location.href="mailto:"+"docangelica2411"+"@"+"gmail.com"+"?subject="+encodeURIComponent("Taller: ¿Cómo me defino?")+"&body="+encodeURIComponent(res());
+  };
+  $("ao-wa").onclick=()=>{
+    if(!$("ao-nom").value.trim())return alert("Escribe tu Nombre completo.");
+    png();
+    window.open("https:"+"/"+"/"+"wa.me/"+"573004219017?text="+encodeURIComponent(res()),"_blank");
+  };
+  $("ao-pdf").onclick=()=>window.print();
+  $("ao-rst").onclick=()=>{localStorage.removeItem(K);location.reload()};
+})();
+</script>
+
+
+
+
+
+<script id="ao-bilingue-defino">
+(()=>{
+  const sel=document.getElementById("ao-voz");
+  if(!sel)return;
+  const pares=[
+    ["Ejercicio Interactivo: ¿Cómo me defino?","Interactive Exercise: How Do I Define Myself?"],
+    ["✦ Ejercicio Interactivo ✦","✦ Interactive Exercise ✦"],
+    ["¿Cómo me defino?","How Do I Define Myself?"],
+    ["Escribe en tres renglones tu respuesta en cada espacio y luego presiona","Write your answer in three lines in each space and then press"],
+    ["para oír tus propias palabras en voz alta:","to hear your own words aloud:"],
+    ["Cómo me defino:","How I define myself:"],
+    ["Cómo me definen los demás:","How others define me:"],
+    ["Lo que Dios dice que soy:","What God says I am:"],
+    ["✦ Escucha y repite en voz alta esta afirmación ✦","✦ Listen and repeat this affirmation aloud ✦"],
+    ["«Soy un proyecto, en el proceso de SER cada día más humano».","“I am a project, in the process of BEING more human every day.”"],
+    ["Escuchar afirmación","Listen to affirmation"],
+    ["Ya la repetí en voz alta","I already repeated it aloud"],
+    ["Escuchar todo mi ejercicio","Listen to my entire exercise"],
+    ["Escuchar mi respuesta","Listen to my answer"],
+    ["Enviar mi ejercicio terminado a Angélica","Send my completed exercise to Angélica"],
+    ["1. ENVIAR AL CORREO","1. SEND BY EMAIL"],
+    ["2. AVISAR POR WHATSAPP","2. NOTIFY ON WHATSAPP"],
+    ["Descargar Plantilla Llena (Imagen / PDF)","Download Filled Template (Image / PDF)"],
+    ["Nombre completo *","Full name *"],
+    ["Fecha","Date"],
+    ["Imprimir/Guardar PDF","Print/Save PDF"],
+    ["Reiniciar","Reset"],
+    ["Correo","Email"],
+    ["Mi respuesta","My answer"],
+    ["Escuchar todo","Listen all"],
+    ["Escuchar","Listen"],
+    ["Detener","Stop"]
+  ];
+  const aplicar=()=>{
+    const es=sel.value.startsWith("es");
+    document.documentElement.lang=es?"es":"en";
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    let node;
+    while(node=w.nextNode()){
+      const p=node.parentElement;
+      if(!p||/SCRIPT|STYLE|TEXTAREA|INPUT|SELECT/.test(p.tagName))continue;
+      let t=node.nodeValue;
+      for(const [a,b] of pares){
+        t=es?t.split(b).join(a):t.split(a).join(b);
+      }
+      node.nodeValue=t;
+    }
+  };
+  sel.addEventListener("change",aplicar);
+  sel.addEventListener("input",aplicar);
+})();
+</script>
+
 </body>
 </html>
+
+
+
+
+
+
+
+
